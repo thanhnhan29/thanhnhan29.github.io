@@ -3,7 +3,17 @@ url: "https://thanhnhan29.github.io"
 baseurl: ""
 timezone: Asia/Ho_Chi_Minh
 markdown: kramdown
+kramdown:
+  input: GFM
 permalink: pretty
+google_analytics: G-EPFSJP3752
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: blog_post
+      permalink: /blog/:year/:title/
 plugins:
   - jekyll-email-protect
 collections:

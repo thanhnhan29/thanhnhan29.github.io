@@ -13,6 +13,10 @@
       "url": "/projects/"
     },
     {
+      "name": "Blog",
+      "url": "/blog/"
+    },
+    {
       "name": "Travel",
       "url": "/travel/"
     }
