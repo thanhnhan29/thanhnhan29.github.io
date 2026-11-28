@@ -4,7 +4,7 @@ Based on [luost26/academic-homepage](https://github.com/luost26/academic-homepag
 
 Content source: portfolio commit `3210d8fb88481842c0da48bb46c8bc5dd1fbe11b`. Biography, opportunity callout, 17 news entries, 7 publication entries, and 2 project descriptions retain their original wording. The only author-list correction is the explicitly requested addition of Trong-Thuan Nguyen after Thanh-Nhan Vo in the AI City paper. Original images and favicon are retained.
 
-Editorial decision on October 12, 2026: the owner requested removal of the Chấn hưng Việt Nam scholarship from the public website. Keep it out of Honors & Awards and News unless the owner asks to restore it. The news collection contains 17 entries.
+Editorial decision on October 12, 2026: the owner requested removal of the Chấn hưng Việt Nam scholarship from the public website. Keep it out of Honors & Awards and News unless the owner asks to restore it. The news collection contains 18 entries.
 
 ## Run
 
