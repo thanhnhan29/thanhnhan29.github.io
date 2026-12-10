@@ -34,7 +34,7 @@ The five albums are Applied AI Lab Demo Day, the Pony Chung scholarship ceremony
 - Page styles and keyboard-accessible photo viewer: `assets/css/travel.css` and `assets/js/travel.js`.
 - Fifteen original uploads are retained in `images/travel/`. This folder is excluded from the built site. Thirty browser-compatible JPEG derivatives, full views and thumbnails, live in `assets/images/travel/`; `manifest.json` maps them to the originals. Derivatives are correctly oriented and do not retain EXIF metadata. Images outside the first feature use native lazy loading.
 
-The autumn effect remains intact. This revision was prepared and reviewed through localhost; publishing is a separate action. Validation on October 14, 2026: Jekyll build and JavaScript syntax checks passed, all eight card targets and fifteen photo links exist, year filters persist after returning from an album, and settled layouts at desktop, tablet, 390 px, and 320 px widths have no horizontal overflow. Narrow phones stack the cards; desktop and tablet retain varied widths.
+This revision was prepared and reviewed through localhost; publishing is a separate action. Validation on October 14, 2026: Jekyll build and JavaScript syntax checks passed, all eight card targets and fifteen photo links exist, year filters persist after returning from an album, and settled layouts at desktop, tablet, 390 px, and 320 px widths have no horizontal overflow. Narrow phones stack the cards; desktop and tablet retain varied widths.
 
 The currently running preview uses the existing Jekyll gems in `.worktrees/v3-academic-homepage/vendor/bundle/ruby/2.6.0`, without changing Gemfile or Gemfile.lock. Where the temporary Bundler installation is unavailable, use the installed gems directly:
 

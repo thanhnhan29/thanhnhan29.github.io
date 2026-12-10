@@ -22,14 +22,14 @@
 .travel-index-caption h2 { font-size: 1.1875rem; line-height: 1.3; letter-spacing: -.015em; margin: 0 0 8px; }
 .travel-index-location { color: #69717a; font-size: .8125rem; margin: 0; }
 .travel-index-action { display: flex; align-items: center; justify-content: space-between; color: #65707a; font-size: .75rem; margin-top: 19px; }
-.travel-index-action > span { color: #1772d0; font-size: 1.125rem; }
+.travel-index-action > span { color: var(--accent); font-size: 1.125rem; }
 .travel-index-destination { font-size: 1rem; margin: 14px 0 8px; }
 .travel-index-destination > span { margin-right: 4px; }
 .travel-index-upcoming { background: #f1f5f8; border-color: #e0e8ef; }
 .travel-index-note .travel-index-caption { padding-top: 26px; padding-bottom: 22px; }
 .travel-index-note h2 { font-size: 1.375rem; }
 .travel-detail-nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin: 0 8px 34px; padding: 15px 0; border-top: 1px solid #dce1e5; border-bottom: 1px solid #dce1e5; scroll-margin-top: 85px; }
-.travel-back { font-size: .875rem; color: #1772d0; }
+.travel-back { font-size: .875rem; color: var(--accent); }
 .travel-back > span { margin-right: 6px; }
 .travel-detail-current { color: #69717a; font-size: .8125rem; }
 .travel-album-context { margin: 12px 0 0; font-size: .8125rem; color: #45515c; }
@@ -57,7 +57,7 @@
 .travel-photo-open span { margin-left: 7px; }
 .travel-photo-link:hover img { transform: scale(1.025); }
 .travel-photo-link:hover .travel-photo-open, .travel-photo-link:focus-visible .travel-photo-open { opacity: 1; transform: none; }
-.travel-photo-link:focus-visible, .travel-index-card:focus-visible, .travel-index-filters button:focus-visible, .travel-back:focus-visible, .travel-viewer button:focus-visible { outline: 3px solid #1772d0; outline-offset: 4px; }
+.travel-photo-link:focus-visible, .travel-index-card:focus-visible, .travel-index-filters button:focus-visible, .travel-back:focus-visible, .travel-viewer button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .travel-gallery-masonry { display: block; columns: 3; column-gap: 24px; }
 .travel-gallery-masonry .travel-frame { break-inside: avoid; margin-bottom: 24px; }
 .travel-story-note { margin-bottom: 64px; max-width: 780px; }

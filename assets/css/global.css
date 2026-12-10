@@ -1,4 +1,16 @@
 @charset "utf-8";
+/* Site palette: Japanese indigo (ai-iro) accent on a cool off-white page. */
+:root {
+    --accent: #2a4d7a;
+    --accent-hover: #1c3657;
+    --accent-soft: #eef2f7;
+    --page-bg: #f6f7f9;
+}
+body.bg-light { background-color: var(--page-bg) !important; }
+a { color: var(--accent); }
+a:hover { color: var(--accent-hover); }
+.text-primary { color: var(--accent) !important; }
+.navbar-light .navbar-nav .active > .nav-link { color: var(--accent); font-weight: 700; }
 body {
     font-family: 'Lato', Verdana, Helvetica, sans-serif;
     font-weight: 400;
@@ -104,6 +116,8 @@ div.lazy {
 
 .email-text {
     font-family: inherit;
+    word-break: normal;
+    overflow-wrap: normal;
 }
 
 .carousel button {
@@ -168,8 +182,8 @@ div.lazy {
 /* Original portfolio opportunity notice colors. */
 .opportunity-callout {
     padding: 8px 14px;
-    background-color: #f9fbfd;
-    border-left: 3px solid #1772d0;
+    background-color: var(--accent-soft);
+    border-left: 3px solid var(--accent);
     border-radius: 0 4px 4px 0;
     color: #2c3e50;
 }
@@ -178,10 +192,10 @@ div.lazy {
     margin-bottom: 3px;
 }
 .opportunity-callout a {
-    color: #1772d0;
+    color: var(--accent);
 }
 
-.news-filters { color: var(--primary, #007bff); }
+.news-filters { color: var(--accent); }
 .news-filters button {
     padding: 0;
     border: 0;
@@ -191,7 +205,7 @@ div.lazy {
     cursor: pointer;
 }
 .news-filters button[aria-pressed="true"] { color: #212529; font-weight: 600; }
-.news-filters button:hover { color: var(--primary, #007bff); }
+.news-filters button:hover { color: var(--accent); }
 
 .experience-card h6 { margin-bottom: 1rem; }
 .education-entry { gap: .65rem; margin-bottom: 1rem; }
@@ -220,7 +234,6 @@ div.lazy {
 .news-date { text-align: right; font-size: .75rem; }
 @media (max-width: 575.98px) {
     .news-entry { gap: .5rem; }
-    .news-date { grid-column: 2 / -1; }
 }
 
 .news-year-group { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: .75rem; padding: .25rem 0; }
@@ -229,7 +242,8 @@ div.lazy {
 .news-year { padding-top: .5rem; }
 .news-date { font-style: italic; }
 @media (max-width: 575.98px) {
-    .news-year-group { grid-template-columns: 2.5rem minmax(0, 1fr); gap: .5rem; }
+    .news-year-group { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .news-year { padding-top: .5rem; font-weight: 700; }
 }
 
 
@@ -269,3 +283,8 @@ div.lazy {
 .visitor-map-toggle { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
 .visitor-map-toggle:hover { text-decoration: underline; }
 #visitor-map-inner { min-height: 180px; width: 300px; max-width: 100%; }
+
+/* Phones: publication covers sit above the text instead of fading behind it. */
+@media (max-width: 767.98px) {
+    .pub-cover { max-height: 170px; object-fit: contain; object-position: left center; }
+}
