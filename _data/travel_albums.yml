@@ -1,3 +1,108 @@
+- id: japan-2026
+  year: 2026
+  cover: japan-fushimi-inari
+  cover_ratio: 4 / 3
+  card_span: 7
+  card_title: ACCV 2026 & Kansai
+  context: Two papers, SAGA and SoccerNet 2026 Challenges Results, and a Student Travel Grant for ACCV 2026.
+  short_title: Japan
+  category: Along the way
+  title: A week in Kansai
+  when: December 2026
+  location: Osaka, Kyoto, Nara & Kobe, Japan
+  note: Shrines, daruma, and city lights around a week at ACCV 2026.
+  layout: masonry
+  photos:
+    - id: japan-fushimi-inari
+      caption: Under a thousand torii gates
+      alt: Thanh-Nhan looking up inside the tunnel of orange torii gates at Fushimi Inari
+      width: 1100
+      height: 825
+      lat: 34.9664
+      lng: 135.7752
+      place: Fushimi Inari Taisha, Kyoto
+      date: December 14, 2026
+    - id: japan-kiyomizu-dera
+      caption: Late afternoon over Kyoto
+      alt: Thanh-Nhan in front of the wooden stage of Kiyomizu-dera with Kyoto in the distance
+      width: 1100
+      height: 825
+      lat: 34.9946
+      lng: 135.7855
+      place: Kiyomizu-dera, Kyoto
+      date: December 14, 2026
+    - id: japan-ikoma
+      caption: On the old stairways of Ikoma
+      alt: Thanh-Nhan on stone steps between old Japanese signboards in Ikoma
+      width: 825
+      height: 1100
+      lat: 34.6860
+      lng: 135.6899
+      place: Near Hozan-ji, Ikoma, Nara
+      date: December 15, 2026
+    - id: japan-accv
+      caption: At ACCV 2026
+      alt: Thanh-Nhan standing in the ACCV 2026 photo booth in Osaka
+      width: 1100
+      height: 825
+      lat: 34.6896
+      lng: 135.4861
+      place: Osaka International Convention Center
+      date: December 16, 2026
+    - id: japan-akashi-kaikyo
+      caption: By the Akashi Strait
+      alt: Thanh-Nhan by the sea in front of the Akashi Kaikyo suspension bridge
+      width: 1100
+      height: 825
+      lat: 34.6313
+      lng: 135.0320
+      place: Akashi Kaikyo Bridge, Kobe
+      date: December 16, 2026
+    - id: japan-saga-poster
+      caption: Presenting SAGA
+      alt: Thanh-Nhan beside the SAGA poster at ACCV 2026
+      width: 1100
+      height: 825
+      lat: 34.6895
+      lng: 135.4860
+      place: Osaka International Convention Center
+      date: December 17, 2026
+    - id: japan-katsuoji-daruma
+      caption: A wall of daruma
+      alt: Red daruma dolls of many sizes piled together at Katsuo-ji
+      width: 825
+      height: 1100
+      lat: 34.8657
+      lng: 135.4920
+      place: Katsuo-ji, Minoh, Osaka
+      date: December 19, 2026
+    - id: japan-katsuoji-fortunes
+      caption: Little daruma fortunes
+      alt: Rows of small wooden daruma fortune dolls at Katsuo-ji
+      width: 1100
+      height: 825
+      lat: 34.8659
+      lng: 135.4915
+      place: Katsuo-ji, Minoh, Osaka
+      date: December 19, 2026
+    - id: japan-nakanoshima-hall
+      caption: Light on the Central Public Hall
+      alt: A light projection covering the Osaka City Central Public Hall at night
+      width: 619
+      height: 1100
+      lat: 34.6932
+      lng: 135.5047
+      place: Osaka City Central Public Hall, Nakanoshima
+      date: December 19, 2026
+    - id: japan-nakanoshima-moon
+      caption: Holding the moon
+      alt: A hand framing a glowing moon balloon against the night sky in Osaka
+      width: 825
+      height: 1100
+      lat: 34.6931
+      lng: 135.5057
+      place: Nakanoshima, Osaka
+      date: December 19, 2026
 - id: demo-day
   year: 2026
   cover: demo-day-stage
@@ -16,12 +121,18 @@
       alt: Thanh-Nhan presenting on the Applied AI Lab Demo Day 2026 stage
       width: 1100
       height: 826
+      lat: 10.79
+      lng: 106.7
+      place: Ho Chi Minh City, Vietnam
       focus: center
     - id: demo-day-badge
       caption: A small keepsake from the day
       alt: Thanh-Nhan's Saigon AI Hub Researcher badge at Applied AI Lab Demo Day 2026
       width: 825
       height: 1100
+      lat: 10.79
+      lng: 106.7
+      place: Ho Chi Minh City, Vietnam
       focus: center
 - id: pony-chung
   year: 2026
@@ -41,18 +152,27 @@
       alt: Thanh-Nhan holding a certificate and flowers in front of the Pony Chung scholarship ceremony backdrop
       width: 825
       height: 1100
+      lat: 10.8688
+      lng: 106.7966
+      place: VNU-HCM, Ho Chi Minh City
       focus: center 40%
     - id: pony-chung-vnuhcm
       caption: A moment at VNU-HCM
       alt: Thanh-Nhan with his scholarship certificate and flowers beside the VNU-HCM emblem
       width: 825
       height: 1100
+      lat: 10.869
+      lng: 106.7966
+      place: VNU-HCM, Ho Chi Minh City
       focus: center 40%
     - id: pony-chung-moments
       caption: Snapshots from the day
       alt: A collage of the Pony Chung scholarship ceremony, certificate, flowers, and gifts
       width: 619
       height: 1100
+      lat: 10.8688
+      lng: 106.7966
+      place: VNU-HCM, Ho Chi Minh City
       contain: true
 - id: malmo
   year: 2026
@@ -74,26 +194,41 @@
       alt: Thanh-Nhan overlooking the city under a bright, cloud-filled sky
       width: 1100
       height: 825
+      lat: 55.6813
+      lng: 12.5759
+      place: Rundetaarn, Copenhagen
     - id: malmo-landmark
       caption: A stop along the way
       alt: A historic brick building with a tall spire framed by trees
       width: 825
       height: 1100
+      lat: 55.6795
+      lng: 12.5722
+      place: St. Peter's Church, Copenhagen
     - id: malmo-street
       caption: An evening walk
       alt: A walk along a brick-lined city street beside an outdoor clock
       width: 825
       height: 1100
+      lat: 55.7068
+      lng: 13.1875
+      place: Lund, Sweden
     - id: malmo-monument
       caption: Details from the city
       alt: An equestrian monument with a stone pedestal and cloudy sky
       width: 825
       height: 1100
+      lat: 55.6063
+      lng: 13.0006
+      place: Stortorget, Malmö
     - id: malmo-park
       caption: A quiet moment in the park
       alt: Thanh-Nhan taking a photograph in a green park with sunlit trees
       width: 1100
       height: 825
+      lat: 55.6039
+      lng: 12.9934
+      place: Kungsparken, Malmö
 - id: soict-2025
   year: 2025
   cover: soict-group-photo
@@ -112,16 +247,25 @@
       alt: Thanh-Nhan beside the SimGraph presentation slide at SOICT 2025
       width: 1100
       height: 825
+      lat: 12.2461
+      lng: 109.196
+      place: Nha Trang, Vietnam
     - id: soict-friends
       caption: Together at the conference
       alt: A group photograph with friends in front of the SOICT conference entrance
       width: 1100
       height: 825
+      lat: 12.2461
+      lng: 109.196
+      place: Nha Trang, Vietnam
     - id: soict-group-photo
       caption: A photograph to remember
       alt: A group photograph in front of the SOICT 2025 conference backdrop
       width: 1100
       height: 733
+      lat: 12.2461
+      lng: 109.196
+      place: Nha Trang, Vietnam
 - id: mapr-2025
   year: 2025
   cover: mapr-group-photo
@@ -140,9 +284,15 @@
       alt: Thanh-Nhan and two colleagues in front of the MAPR 2025 conference backdrop
       width: 1100
       height: 826
+      lat: 12.2378
+      lng: 109.1968
+      place: Nha Trang, Vietnam
       focus: center 40%
     - id: mapr-participation
       caption: My first conference keepsake
       alt: A MAPR 2025 participation certificate in the conference hall
       width: 825
       height: 1100
+      lat: 12.2378
+      lng: 109.1968
+      place: Nha Trang, Vietnam

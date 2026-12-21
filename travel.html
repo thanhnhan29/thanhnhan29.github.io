@@ -9,83 +9,28 @@ extra_css:
 extra_js:
   - /assets/js/travel.js
 ---
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
+<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
+<script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
 <header class="travel-intro">
     <p class="travel-eyebrow">A personal photo journal</p>
     <h1>Travel &amp; moments</h1>
     <p class="travel-description">Conferences, milestones, and the moments in between.</p>
 </header>
-<section class="travel-overview" id="journeys" aria-label="Browse moments">
-    <div class="travel-index-tools">
-        <p>Choose a moment to see the story.</p>
-        <div class="travel-index-filters" role="group" aria-label="Filter moments" hidden>
-            <button type="button" data-travel-filter="all" aria-pressed="true">All moments</button>
-            {% assign album_years = site.data.travel_albums | map: 'year' | uniq | sort | reverse %}
-            {% for year in album_years %}<button type="button" data-travel-filter="{{ year }}" aria-pressed="false">{{ year }}</button>{% endfor %}
-            <button type="button" data-travel-filter="upcoming" aria-pressed="false">Next stops</button>
-        </div>
-    </div>
-    <div class="travel-index">
-        <div class="travel-index-sizer" aria-hidden="true"></div>
-        <div class="travel-index-gutter" aria-hidden="true"></div>
-        {% for album in site.data.travel_albums %}
-        <a class="travel-index-card" href="#{{ album.id }}" data-story-link="{{ album.id }}" data-year="{{ album.year }}" style="--cover-ratio: {{ album.cover_ratio }}; --card-span: {{ album.card_span | default: 6 }};">
-            <div class="travel-index-cover">
-                <img src="{{ '/assets/images/travel/' | append: album.cover | append: '-thumb.jpg' | relative_url }}" alt=""
-                     {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} decoding="async">
-            </div>
-            <div class="travel-index-caption">
-                <p class="travel-eyebrow">{{ album.when }}</p>
-                <h2>{{ album.card_title | default: album.title }}</h2>
-                <p class="travel-index-location">{{ album.location }}</p>
-                <span class="travel-index-action">{{ album.photos | size }} photos <span aria-hidden="true">&nearr;</span></span>
-            </div>
-        </a>
-        {% endfor %}
-        {% assign notes = site.showcase | where: 'show', true | sort: 'date' | reverse %}
-        {% for item in notes %}{% if item.upcoming or item.group == 'Home' %}
-        {% assign note_id = item.event | slugify | prepend: 'note-' %}
-        <a class="travel-index-card travel-index-note{% if item.upcoming %} travel-index-upcoming{% endif %}" href="#{{ note_id }}" data-story-link="{{ note_id }}"
-           data-year="{% if item.upcoming %}{{ item.group }}{% else %}home{% endif %}" data-upcoming="{{ item.upcoming | default: false }}"
-           style="--card-span: {% if item.group == 'Home' %}3{% elsif item.event == 'ACCV 2026' %}5{% else %}4{% endif %};">
-            <div class="travel-index-caption">
-                <p class="travel-eyebrow">{% if item.upcoming %}Next stop{% else %}Home base{% endif %}</p>
-                <h2>{{ item.event }}</h2>
-                <p class="travel-index-destination"><span aria-hidden="true">{{ item.flag }}</span> {% if item.group == 'Home' %}Ho Chi Minh City{% else %}{{ item.city }}{% endif %}</p>
-                <p class="travel-index-location">{{ item.when }}</p>
-                <span class="travel-index-action">{% if item.upcoming %}Upcoming{% else %}Read the note{% endif %} <span aria-hidden="true">&nearr;</span></span>
-            </div>
-        </a>
-        {% endif %}{% endfor %}
-    </div>
-</section>
-<nav class="travel-detail-nav" aria-label="Album navigation" hidden>
-    <a class="travel-back" href="#journeys"><span aria-hidden="true">&larr;</span> All moments</a>
-    <span class="travel-detail-current"></span>
-</nav>
-<div class="travel-journal">
-    {% for album in site.data.travel_albums %}
-        {% include widgets/travel_album.html album=album %}
-    {% endfor %}
-    {% for item in notes %}{% if item.upcoming or item.group == 'Home' %}
-    {% assign note_id = item.event | slugify | prepend: 'note-' %}
-    <section class="travel-story travel-story-note" id="{{ note_id }}" aria-labelledby="{{ note_id }}-title">
-        <div class="travel-album-heading">
-            <div>
-                <p class="travel-eyebrow">{% if item.upcoming %}Next stop{% else %}Home base{% endif %}</p>
-                <h2 id="{{ note_id }}-title" tabindex="-1">{{ item.event }}</h2>
-            </div>
-            <p class="travel-album-meta">{{ item.when }}<span>{% if item.group == 'Home' %}{{ item.country }}{% else %}{{ item.city }}, {{ item.country }}{% endif %}</span></p>
-        </div>
-        <div class="travel-note-content">
-            <p>{{ item.note }}</p>
-            {% if item.upcoming %}<p class="travel-note-status">Upcoming</p>{% endif %}
-        </div>
-    </section>
-    {% endif %}{% endfor %}
+<div class="travel-map" role="region" aria-label="Map of photo locations"></div>
+<div class="travel-photos" hidden>
+    {% for album in site.data.travel_albums %}{% for photo in album.photos %}
+    <a href="{{ '/assets/images/travel/' | append: photo.id | append: '.jpg' | relative_url }}"
+       data-pin="{{ '/assets/images/travel/' | append: photo.id | append: '-pin.jpg' | relative_url }}"
+       data-album="{{ album.id }}" data-album-title="{{ album.title | escape }}"
+       data-lat="{{ photo.lat }}" data-lng="{{ photo.lng }}" data-place="{{ photo.place | escape }}"
+       data-date="{{ photo.date | default: album.when }}" data-alt="{{ photo.alt | escape }}">{{ photo.caption }}</a>
+    {% endfor %}{% endfor %}
 </div>
 <dialog class="travel-viewer" aria-labelledby="travel-viewer-title">
     <div class="travel-viewer-toolbar">
-        <div><p class="travel-eyebrow" id="travel-viewer-album"></p><h2 id="travel-viewer-title"></h2></div>
+        <div><p class="travel-eyebrow" id="travel-viewer-album"></p><h2 id="travel-viewer-title"></h2><p class="travel-viewer-place"></p></div>
         <button type="button" class="travel-viewer-close" aria-label="Close photo viewer"><span aria-hidden="true">&times;</span></button>
     </div>
     <div class="travel-viewer-image"><img alt=""></div>

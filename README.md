@@ -21,20 +21,16 @@ JEKYLL_ENV=production bundle exec jekyll build
 
 Edit `_data/profile.yml`, `_news`, `_publications`, and `_data/projects.yml`. Navigation is in `_data/navigation.yml`. Collection documents do not generate individual paper pages. No example biographies, affiliations, news, or publications are displayed.
 
-GitHub Pages uses GitHub Actions. `.github/workflows/deploy.yml` builds and deploys `v3-academic-homepage` when pushed. The previous site remains in `master`. Travel entries are in `_showcase/travel`; conference badge metadata is in `_data/venue_rankings.yml`.
+GitHub Pages uses GitHub Actions. `.github/workflows/deploy.yml` builds and deploys `v3-academic-homepage` when pushed. The previous site remains in `master`. Travel photos are in `_data/travel_albums.yml`; conference badge metadata is in `_data/venue_rankings.yml`.
 
-## Travel photo journal, local revision on 2026-10-14
+## Travel photo map
 
-`/travel/` opens with eight overview cards: five photo albums, Home, and two upcoming conference stops. Cards use independent widths and cover proportions, with Masonry arranging them at different horizontal and vertical positions. Clicking a card opens its album or note; the back link returns to the overview and retains the selected year filter. Album hashes also support direct links. The existing album layouts and keyboard-accessible photo viewer remain intact.
+`/travel/` is a Leaflet world map with OpenStreetMap tiles and clustered photo pins. Zooming in shows each place name; clicking a pin opens the photo viewer. The previous album cards were removed on 2026-12-21.
 
-The five albums are Applied AI Lab Demo Day, the Pony Chung scholarship ceremony, Malmö in September 2026, SOICT 2025, and MAPR 2025. Thanh-Nhan confirmed the original groups and Malmö location. New photos were grouped using visible conference backdrops and capture metadata: MAPR on August 14, 2025, and SOICT on December 13, 2025. Existing conference notes supply the Nha Trang location and event context.
-
-- Album titles, captions, order, and photo metadata: `_data/travel_albums.yml`. Set `card_span` to control each desktop card width on the internal 12-track layout, and `cover_ratio` to control its image proportion. This is not a fixed three-column layout. Tablet widths adapt by event; narrow phone screens stack cards for readability.
-- Reusable album layout: `_includes/widgets/travel_album.html`.
-- Page styles and keyboard-accessible photo viewer: `assets/css/travel.css` and `assets/js/travel.js`.
-- Fifteen original uploads are retained in `images/travel/`. This folder is excluded from the built site. Thirty browser-compatible JPEG derivatives, full views and thumbnails, live in `assets/images/travel/`; `manifest.json` maps them to the originals. Derivatives are correctly oriented and do not retain EXIF metadata. Images outside the first feature use native lazy loading.
-
-This revision was prepared and reviewed through localhost; publishing is a separate action. Validation on October 14, 2026: Jekyll build and JavaScript syntax checks passed, all eight card targets and fifteen photo links exist, year filters persist after returning from an album, and settled layouts at desktop, tablet, 390 px, and 320 px widths have no horizontal overflow. Narrow phones stack the cards; desktop and tablet retain varied widths.
+- Photo data: `_data/travel_albums.yml`. Every photo needs `lat`, `lng`, and `place`; `date` is optional and falls back to the album's `when`. Previous and next in the viewer stay within one album.
+- Images: each photo needs `<id>.jpg` and a 144 px square `<id>-pin.jpg` in `assets/images/travel/`, without EXIF metadata. `manifest.json` maps them to the originals.
+- Coordinates are published on the page, so round them for private places.
+- Page, styles, and script: `travel.html`, `assets/css/travel.css`, and `assets/js/travel.js`.
 
 The currently running preview uses the existing Jekyll gems in `.worktrees/v3-academic-homepage/vendor/bundle/ruby/2.6.0`, without changing Gemfile or Gemfile.lock. Where the temporary Bundler installation is unavailable, use the installed gems directly:
 

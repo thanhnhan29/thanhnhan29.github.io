@@ -1,4 +1,74 @@
 {
+  "japan-fushimi-inari": {
+    "original": "IMG_7972.HEIC",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "japan-kiyomizu-dera": {
+    "original": "IMG_8286 2.heic",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "japan-ikoma": {
+    "original": "IMG_8540.heic",
+    "width": 1500,
+    "height": 2000,
+    "thumbnail_width": 825,
+    "thumbnail_height": 1100
+  },
+  "japan-accv": {
+    "original": "IMG_8709.heic",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "japan-akashi-kaikyo": {
+    "original": "IMG_8755.heic",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "japan-saga-poster": {
+    "original": "IMG_8950.heic",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "japan-katsuoji-daruma": {
+    "original": "IMG_9036.HEIC",
+    "width": 1500,
+    "height": 2000,
+    "thumbnail_width": 825,
+    "thumbnail_height": 1100
+  },
+  "japan-katsuoji-fortunes": {
+    "original": "IMG_9090.HEIC",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "japan-nakanoshima-hall": {
+    "original": "IMG_9168.jpg",
+    "width": 1125,
+    "height": 2000,
+    "thumbnail_width": 619,
+    "thumbnail_height": 1100
+  },
+  "japan-nakanoshima-moon": {
+    "original": "IMG_9176.heic",
+    "width": 1500,
+    "height": 2000,
+    "thumbnail_width": 825,
+    "thumbnail_height": 1100
+  },
   "demo-day-stage": {
     "original": "261008_Google_THUYCHI_1488 2.JPG",
     "width": 2000,
