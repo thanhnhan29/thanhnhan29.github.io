@@ -15,7 +15,7 @@
 .blog-content h6 {
     margin-top: 2rem;
     margin-bottom: 1rem;
-    font-weight: 500;
+    font-weight: 700;
 }
 
 .blog-content h1 {
@@ -25,7 +25,7 @@
 }
 
 .blog-content h2 {
-    font-size: 1.5rem;
+    font-size: 1.375rem;
     border-bottom: 1px solid #e9ecef;
     padding-bottom: 0.25rem;
 }
@@ -171,7 +171,7 @@
 
 h1, h2, h3, h4, h5, h6,
 .h1, .h2, .h3, .h4, .h5, .h6 {
-    font-weight: 600;
+    font-weight: 700;
 }
 
 /* Blog layout — content preserves original width, TOC uses remaining space */

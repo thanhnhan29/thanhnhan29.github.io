@@ -25,7 +25,7 @@ GitHub Pages uses GitHub Actions. `.github/workflows/deploy.yml` builds and depl
 
 ## Travel photo map
 
-`/travel/` is a Leaflet world map with OpenStreetMap tiles and clustered photo pins. Zooming in shows each place name; clicking a pin opens the photo viewer. The previous album cards were removed on 2026-12-21.
+`/travel/` is an interactive globe (MapLibre GL JS v5) filling the screen below the navbar. The world overview is drawn from `assets/data/travel-map.json` (Natural Earth, about 100 KB compressed); OpenFreeMap vector tiles load only from zoom 4, because each low-zoom tile weighs 600-740 KB. No API key is needed. Rebuild that file, including its colors, with `scripts/build_travel_map.cjs`. MapLibre is self-hosted in `assets/lib/`. `lean_assets: true` in a page's front matter skips the shared scripts the page does not use. Trip buttons move the globe, and clicking a photo pin opens the viewer. If WebGL or the map file is unavailable, a photo grid is shown instead.
 
 - Photo data: `_data/travel_albums.yml`. Every photo needs `lat`, `lng`, and `place`; `date` is optional and falls back to the album's `when`. Previous and next in the viewer stay within one album.
 - Images: each photo needs `<id>.jpg` and a 144 px square `<id>-pin.jpg` in `assets/images/travel/`, without EXIF metadata. `manifest.json` maps them to the originals.
@@ -48,6 +48,8 @@ python3 -m http.server 4322 --bind 127.0.0.1 --directory /private/tmp/autumn-pre
 ```
 
 ## Blog
+
+The blog is hidden for now. To bring it back, remove `published: false` from `blog.html` and add the Blog entry to `_data/navigation.yml`.
 
 Posts are Markdown files in `_posts/`, named `YYYY-MM-DD-title.md`, and appear at `/blog/<year>/<title>/`.
 

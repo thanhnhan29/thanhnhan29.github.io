@@ -11,10 +11,10 @@
   "authors": [
     "Thanh-Nhan Vo",
     "Trong-Thuan Nguyen",
-    "Tam V Nguyen",
+    "Tam V. Nguyen",
     "Minh-Triet Tran"
   ],
-  "authors_html": "<strong>Thanh-Nhan Vo</strong>, Trong-Thuan Nguyen, Tam V Nguyen, Minh-Triet Tran",
+  "authors_html": "<strong>Thanh-Nhan Vo</strong>, Trong-Thuan Nguyen, Tam V. Nguyen, Minh-Triet Tran",
   "links": {
     "Paper": "https://arxiv.org/abs/2601.21498"
   },

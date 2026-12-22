@@ -11,6 +11,7 @@
   "authors": [
     "Thanh-Khoi Nguyen†",
     "Thanh-Nhan Vo†",
+    "Trong-Thuan Nguyen",
     "Minh-Triet Tran"
   ],
   "authors_html": "Thanh-Khoi Nguyen<sup>†</sup>, <strong>Thanh-Nhan Vo<sup>†</sup></strong>, Trong-Thuan Nguyen, Minh-Triet Tran",

@@ -3,7 +3,7 @@
 {% assign first = include.first %}
 {% assign last = include.last %}
 
-<div class="border-bottom border-gray p-3 {% if hide_bottom_border %}border-0{% endif %}">
+<div class="border-bottom border-gray p-3 px-md-4 {% if hide_bottom_border %}border-0{% endif %}">
     <div class="row">
         <div class="col-12">
             <h5 class="mb-2">
@@ -29,9 +29,9 @@
                     {{ item.content | strip_html | truncate: 500 }}
                 {% endif %}
             </div>
-            <div class="mt-2">
+            <div class="mt-2 small">
                 <a href="{{ item.url | relative_url }}">
-                    Read more <i class="fas fa-angle-double-right"></i>
+                    Read more <i class="fas fa-angle-right"></i>
                 </a>
             </div>
         </div>

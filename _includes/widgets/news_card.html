@@ -2,18 +2,18 @@
 {% assign award_items = news_items | where: "category", "award" %}
 {% assign paper_items = news_items | where: "category", "paper" %}
 <section class="my-3 bg-white shadow-sm rounded-xl news-widget" aria-label="News">
-    <div class="p-3 border-bottom border-gray d-flex flex-wrap align-items-baseline">
-        <h6 class="mb-0 mr-2"><i class="fas fa-rss"></i> News</h6>
+    <div class="p-3 px-md-4 border-bottom border-gray d-flex flex-wrap align-items-center">
+        <h2 class="section-title mb-0 mr-3"><i class="fas fa-rss" aria-hidden="true"></i> News</h2>
         <div class="news-filters small" aria-label="Filter news">
-            [<button type="button" data-news-filter="recent" aria-pressed="true">recent ({{ news_items.size | at_most: 5 }})</button> |
-            <button type="button" data-news-filter="all" aria-pressed="false">all ({{ news_items.size }})</button> |
-            <button type="button" data-news-filter="award" aria-pressed="false">awards ({{ award_items.size }})</button> |
-            <button type="button" data-news-filter="paper" aria-pressed="false">papers ({{ paper_items.size }})</button>]
+            <button type="button" data-news-filter="recent" aria-pressed="true">Recent ({{ news_items.size | at_most: 5 }})</button>
+            <button type="button" data-news-filter="all" aria-pressed="false">All ({{ news_items.size }})</button>
+            <button type="button" data-news-filter="award" aria-pressed="false">Awards ({{ award_items.size }})</button>
+            <button type="button" data-news-filter="paper" aria-pressed="false">Papers ({{ paper_items.size }})</button>
         </div>
     </div>
     {% assign news_years = news_items | group_by_exp: "item", "item.date | date: '%Y'" %}
     {% assign news_index = 0 %}
-    <div class="px-3 py-2 small" aria-live="polite">
+    <div class="px-3 px-md-4 py-2 small" aria-live="polite">
         {% for year in news_years %}
         <div class="news-year-group" {% if news_index >= 5 %}hidden{% endif %}>
             <div class="news-year text-muted">{{ year.name }}</div>

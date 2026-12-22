@@ -1,0 +1,47 @@
+/* Homepage details on top of the shared Lato and indigo design. */
+
+.home-sidebar .figure-img { border-radius: 8px; }
+
+/* Social icon links as tidy soft-hover badges */
+.home-sidebar .h4 a {
+    vertical-align: middle;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    font-size: 1.05rem;
+    margin: 0 2px;
+    background-color: var(--accent-soft);
+    color: var(--accent);
+    transition: background-color 0.16s ease, color 0.16s ease;
+}
+
+.home-sidebar .h4 a:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.home-sidebar .h4 a.profile-cv { font-size: .8125rem; font-weight: 700; }
+
+.home-subtle .opportunity-callout {
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--accent-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .home-sidebar .h4 a { transition: none; }
+}
+
+/* In-page navigation under the profile */
+.home-subtle section[id] { scroll-margin-top: 72px; }
+.home-nav { margin-top: 1rem; padding-left: .5rem; }
+.home-nav .nav-link { padding: .25rem .9rem; color: #6c757d; font-size: .8125rem; }
+.home-nav .nav-link:hover { color: var(--accent); }
+.home-nav .nav-link.active { color: var(--accent); font-weight: 700; }
+/* Short windows: keep the sticky profile from running off screen. */
+@media (max-height: 719.98px) { .home-nav { display: none !important; } }

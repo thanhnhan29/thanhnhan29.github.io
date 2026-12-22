@@ -1,16 +1,11 @@
 {% assign publications = include.publications %}
 {% assign all_url = include.view_all_url | default: "/publications/" %}
 <div class="my-3 p-0 bg-white shadow-sm rounded-xl">
-    <h6 class="border-bottom border-gray p-3 mb-0">
-        {% if include.title %}{{ include.title }}{% else %}<i class="fas fa-star"></i> Selected Recent Publications{% endif %}
-        {% unless page.url == all_url %}<a href="{{ all_url | relative_url }}">(view all <i class="fas fa-angle-double-right"></i>)</a>{% endunless %}
-    </h6>
+    <div class="border-bottom border-gray p-3 px-md-4 d-flex align-items-baseline justify-content-between">
+        <h2 class="section-title mb-0">{% if include.title %}{{ include.title }}{% else %}<i class="fas fa-star"></i> Selected Recent Publications{% endif %}</h2>
+        {% unless page.url == all_url %}<a class="small" href="{{ all_url | relative_url }}">View all <i class="fas fa-angle-right" aria-hidden="true"></i></a>{% endunless %}
+    </div>
     {% for item in publications limit:include.limit %}
-        {% include widgets/publication_item.html item=item first=false last=false %}
+        {% include widgets/publication_item.html item=item hide_bottom_border=forloop.last %}
     {% endfor %}
-    {% unless page.url == all_url %}
-    <h6 class="d-block p-3 mt-0 text-right">
-        <a href="{{ all_url | relative_url }}">{{ include.title | strip_html | remove: "Selected " }} <i class="fas fa-angle-double-right"></i></a>
-    </h6>
-    {% endunless %}
 </div>

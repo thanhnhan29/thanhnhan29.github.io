@@ -1,5 +1,6 @@
 ---
 title: "Hello, blog"
+published: false
 tags: [Notes]
 ---
 

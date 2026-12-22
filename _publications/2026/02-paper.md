@@ -13,7 +13,7 @@
   ],
   "authors_html": "SoccerNet 2026 Team (including <strong>Thanh-Nhan Vo</strong>)",
   "links": {
-    "Challenge Report Paper": "https://arxiv.org/abs/2607.07320"
+    "Paper": "https://arxiv.org/abs/2607.07320"
   },
   "venue_badge": "ACCV"
 }

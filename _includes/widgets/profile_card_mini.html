@@ -10,6 +10,7 @@
                             <img
                                 src="{{ site.data.profile.portrait_url | relative_url }}"
                                 class="figure-img img-fluid"
+                                alt="Portrait of {{ site.data.profile.primary_name }}"
                                 data-toggle="tooltip"
                                 data-placement="top"
                                 title="{{ site.data.profile.portrait_caption }}">
@@ -42,15 +43,22 @@
                     </div>
                 </div>
 
+                {% if site.data.profile.interests %}
+                <div class="small text-center text-muted">{{ site.data.profile.interests | join: " · " }}</div>
+                {% endif %}
+
                 <div class="row pt-2">
-                    <div class="col text-center h4">
+                    <div class="col text-center h4 mb-2">
+                        {% if site.data.profile.cv_file %}
+                        <a class="px-1 no-break profile-cv" target="_blank" rel="noopener" href="{{ site.data.profile.cv_file | relative_url }}" aria-label="Curriculum Vitae" title="Curriculum Vitae">CV</a>
+                        {% endif %}
                         {% if site.data.profile.gscholar %}
                         {%- if site.data.profile.gscholar contains 'scholar.google' -%}
                         {%- assign gscholar_url = site.data.profile.gscholar -%}
                         {%- else -%}
                         {%- assign gscholar_url = 'https://scholar.google.com/citations?user=' | append: site.data.profile.gscholar -%}
                         {%- endif -%}
-                        <a class="px-1 no-break" target="_blank" href="{{ gscholar_url }}">
+                        <a class="px-1 no-break" target="_blank" href="{{ gscholar_url }}" aria-label="Google Scholar">
                             <i class="fab fa-google-scholar"></i>
                         </a>
                         {% endif %}
@@ -59,7 +67,7 @@
                         <a class="px-1 no-break" target="_blank" href="{{ site.data.profile.facebook }}" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
                         {% endif %}
                         {% if site.data.profile.github %}
-                        <a class="px-1 no-break" target="_blank" href="https://github.com/{{ site.data.profile.github }}">
+                        <a class="px-1 no-break" target="_blank" href="https://github.com/{{ site.data.profile.github }}" aria-label="GitHub">
                             <i class="fab fa-github"></i>
                         </a>
                         {% endif %}
@@ -85,5 +93,14 @@
                 </div>
             </div>
         </div>
+        {% if include.section_nav %}
+        <nav id="home-nav" class="nav flex-column home-nav d-none d-md-flex" aria-label="On this page">
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#background">Background</a>
+            <a class="nav-link" href="#news">News</a>
+            <a class="nav-link" href="#publications">Publications</a>
+            <a class="nav-link" href="#projects">Projects</a>
+        </nav>
+        {% endif %}
     </div>
 </div>

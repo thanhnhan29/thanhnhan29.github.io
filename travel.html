@@ -3,42 +3,96 @@ layout: default
 title: Travel & Moments
 navbar_title: Travel
 permalink: /travel/
-container_class: container-xl
+body_class: travel-page
+lean_assets: true
 extra_css:
+  - /assets/lib/maplibre-gl-5.1.0/maplibre-gl.css
   - /assets/css/travel.css
 extra_js:
+  - /assets/lib/maplibre-gl-5.1.0/maplibre-gl.js
   - /assets/js/travel.js
 ---
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous">
-<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" integrity="sha384-pmjIAcz2bAn0xukfxADbZIb3t8oRT9Sv0rvO+BR5Csr6Dhqq+nZs59P0pPKQJkEV" crossorigin="anonymous">
-<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous"></script>
-<script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js" integrity="sha384-eXVCORTRlv4FUUgS/xmOyr66XBVraen8ATNLMESp92FKXLAMiKkerixTiBvXriZr" crossorigin="anonymous"></script>
-<header class="travel-intro">
-    <p class="travel-eyebrow">A personal photo journal</p>
-    <h1>Travel &amp; moments</h1>
-    <p class="travel-description">Conferences, milestones, and the moments in between.</p>
-</header>
-<div class="travel-map" role="region" aria-label="Map of photo locations"></div>
+<link rel="preload" href="{{ '/assets/data/travel-map.json' | relative_url }}" as="fetch" crossorigin="anonymous">
+<link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin="anonymous">
+
+{% assign total_photos = 0 %}
+{% for album in site.data.travel_albums %}
+  {% assign total_photos = total_photos | plus: album.photos.size %}
+{% endfor %}
+
+<div class="travel-stage">
+    <h1 class="sr-only">Travel &amp; moments</h1>
+    <nav class="travel-trips bg-white shadow-sm rounded-xl" aria-label="Jump to trip">
+        <button type="button" class="is-active" data-trip="all" aria-pressed="true">All</button>
+        {% for album in site.data.travel_albums %}
+        <button type="button"
+                data-trip="{{ album.id }}"
+                data-trip-title="{{ album.title | escape }}"
+                data-trip-meta="{{ album.when | escape }} · {{ album.location | escape }}"
+                data-trip-note="{{ album.note | escape }}"
+                aria-pressed="false">{{ album.short_title | default: album.title }}</button>
+        {% endfor %}
+    </nav>
+
+    <div id="travel-globe" class="travel-globe" data-map="{{ '/assets/data/travel-map.json' | relative_url }}" role="region" aria-label="Interactive globe of photo locations"></div>
+
+    <!-- Photo grid shown only when the globe cannot load -->
+    <div class="travel-fallback" id="travel-fallback" hidden></div>
+
+    <div class="travel-caption bg-white shadow-sm rounded-xl" aria-live="polite">
+        <div>
+            <strong id="travel-trip-title">All trips</strong>
+            <span class="text-muted" id="travel-trip-meta">{{ total_photos }} photos</span>
+            <p class="mb-0" id="travel-trip-note">Turn the globe to look around, or select a photo to see more.</p>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="travel-trip-open" hidden>View photos</button>
+    </div>
+</div>
+
+<!-- Structured photo data rendered by Jekyll -->
 <div class="travel-photos" hidden>
     {% for album in site.data.travel_albums %}{% for photo in album.photos %}
     <a href="{{ '/assets/images/travel/' | append: photo.id | append: '.jpg' | relative_url }}"
+       data-id="{{ photo.id }}"
        data-pin="{{ '/assets/images/travel/' | append: photo.id | append: '-pin.jpg' | relative_url }}"
-       data-album="{{ album.id }}" data-album-title="{{ album.title | escape }}"
-       data-lat="{{ photo.lat }}" data-lng="{{ photo.lng }}" data-place="{{ photo.place | escape }}"
-       data-date="{{ photo.date | default: album.when }}" data-alt="{{ photo.alt | escape }}">{{ photo.caption }}</a>
+       data-album="{{ album.id }}"
+       data-album-title="{{ album.title | escape }}"
+       data-lat="{{ photo.lat }}"
+       data-lng="{{ photo.lng }}"
+       data-place="{{ photo.place | escape }}"
+       data-date="{{ photo.date | default: album.when }}"
+       data-alt="{{ photo.alt | escape }}">{{ photo.caption }}</a>
     {% endfor %}{% endfor %}
 </div>
+
+<!-- Photo viewer -->
 <dialog class="travel-viewer" aria-labelledby="travel-viewer-title">
     <div class="travel-viewer-toolbar">
-        <div><p class="travel-eyebrow" id="travel-viewer-album"></p><h2 id="travel-viewer-title"></h2><p class="travel-viewer-place"></p></div>
-        <button type="button" class="travel-viewer-close" aria-label="Close photo viewer"><span aria-hidden="true">&times;</span></button>
+        <div class="travel-viewer-heading">
+            <p class="travel-viewer-eyebrow" id="travel-viewer-album"></p>
+            <h2 id="travel-viewer-title"></h2>
+            <p class="travel-viewer-place"></p>
+        </div>
+        <button type="button" class="travel-viewer-close" aria-label="Close photo viewer">
+            <span aria-hidden="true">&times;</span>
+        </button>
     </div>
-    <div class="travel-viewer-image"><img alt=""></div>
+
+    <div class="travel-viewer-stage">
+        <button type="button" class="travel-viewer-nav travel-viewer-prev" data-direction="-1" aria-label="Previous photo">
+            <span aria-hidden="true">&larr;</span>
+        </button>
+        <div class="travel-viewer-image"><img alt=""></div>
+        <button type="button" class="travel-viewer-nav travel-viewer-next" data-direction="1" aria-label="Next photo">
+            <span aria-hidden="true">&rarr;</span>
+        </button>
+    </div>
+
     <div class="travel-viewer-bottom">
-        <p class="travel-viewer-count" aria-live="polite"></p>
-        <div class="travel-viewer-controls">
-            <button type="button" data-direction="-1" aria-label="Previous photo"><span aria-hidden="true">&larr;</span></button>
-            <button type="button" data-direction="1" aria-label="Next photo"><span aria-hidden="true">&rarr;</span></button>
+        <div class="travel-viewer-thumbs" role="list" aria-label="Album photos"></div>
+        <div class="travel-viewer-footer-row">
+            <p class="travel-viewer-coords"></p>
+            <p class="travel-viewer-count" aria-live="polite"></p>
         </div>
     </div>
 </dialog>

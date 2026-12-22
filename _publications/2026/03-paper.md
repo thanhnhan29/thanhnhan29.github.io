@@ -11,10 +11,10 @@
   "authors": [
     "Thanh-Nhan Vo",
     "Trong-Thuan Nguyen",
-    "Tam V Nguyen",
+    "Tam V. Nguyen",
     "Minh-Triet Tran"
   ],
-  "authors_html": "<strong>Thanh-Nhan Vo</strong>, Trong-Thuan Nguyen, Tam V Nguyen, Minh-Triet Tran",
+  "authors_html": "<strong>Thanh-Nhan Vo</strong>, Trong-Thuan Nguyen, Tam V. Nguyen, Minh-Triet Tran",
   "links": {
     "Project Page": "https://thanhnhan29.github.io/venus-mmm26/",
     "Paper": "https://arxiv.org/abs/2601.07219"
