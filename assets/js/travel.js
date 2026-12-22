@@ -9,79 +9,48 @@
   // =========================================================================
   // Lightbox Viewer
   // =========================================================================
-  const viewerImg = viewer.querySelector('.travel-viewer-image img');
+  const viewerPhoto = viewer.querySelector('.travel-viewer-photo');
+  const viewerImg = viewerPhoto.querySelector('img');
   const viewerTitle = viewer.querySelector('#travel-viewer-title');
-  const viewerAlbum = viewer.querySelector('#travel-viewer-album');
   const viewerPlace = viewer.querySelector('.travel-viewer-place');
-  const viewerCoords = viewer.querySelector('.travel-viewer-coords');
   const viewerCount = viewer.querySelector('.travel-viewer-count');
-  const viewerThumbs = viewer.querySelector('.travel-viewer-thumbs');
   const prevBtn = viewer.querySelector('[data-direction="-1"]');
   const nextBtn = viewer.querySelector('[data-direction="1"]');
 
-  let activeAlbumPhotos = [];
+  let activePhotos = [];
   let activeIndex = 0;
 
-  const formatCoords = (lat, lng) => {
-    const latNum = Number(lat);
-    const lngNum = Number(lng);
-    const ns = latNum >= 0 ? 'N' : 'S';
-    const ew = lngNum >= 0 ? 'E' : 'W';
-    return `${Math.abs(latNum).toFixed(2)}°${ns}, ${Math.abs(lngNum).toFixed(2)}°${ew}`;
-  };
-
-  const renderThumbs = () => {
-    viewerThumbs.innerHTML = '';
-    activeAlbumPhotos.forEach((link, idx) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'travel-viewer-thumb' + (idx === activeIndex ? ' is-active' : '');
-      btn.setAttribute('aria-label', `${link.textContent} (${idx + 1}/${activeAlbumPhotos.length})`);
-      const img = document.createElement('img');
-      img.src = link.dataset.pin;
-      img.alt = '';
-      btn.append(img);
-      btn.addEventListener('click', () => {
-        activeIndex = idx;
-        renderPhoto();
-      });
-      viewerThumbs.append(btn);
-    });
-  };
-
   const renderPhoto = () => {
-    const link = activeAlbumPhotos[activeIndex];
+    const link = activePhotos[activeIndex];
     if (!link) return;
+    const width = Number(link.dataset.width);
+    const height = Number(link.dataset.height);
+    viewerPhoto.style.setProperty('--ratio', width / height);
+    // Sizes below 1100 px are the true size of a small original.
+    viewerPhoto.style.setProperty('--max-width', Math.max(width, height) < 1100 ? `${width}px` : '1400px');
+    viewerImg.removeAttribute('src'); // Never show the previous photo in the new frame.
     viewerImg.src = link.href;
     viewerImg.alt = link.dataset.alt;
     viewerTitle.textContent = link.textContent;
-    viewerAlbum.textContent = link.dataset.albumTitle;
     viewerPlace.textContent = `${link.dataset.place} · ${link.dataset.date}`;
-    viewerCoords.textContent = formatCoords(link.dataset.lat, link.dataset.lng);
-    viewerCount.textContent = `${activeIndex + 1} / ${activeAlbumPhotos.length}`;
+    viewerCount.textContent = activePhotos.length > 1 ? `${activeIndex + 1} / ${activePhotos.length}` : '';
     prevBtn.disabled = activeIndex === 0;
-    nextBtn.disabled = activeIndex === activeAlbumPhotos.length - 1;
+    nextBtn.disabled = activeIndex === activePhotos.length - 1;
     // Fetch the next photo early so the arrow feels instant.
-    if (!nextBtn.disabled) new Image().src = activeAlbumPhotos[activeIndex + 1].href;
-
-    viewerThumbs.querySelectorAll('.travel-viewer-thumb').forEach((thumb, idx) => {
-      const current = idx === activeIndex;
-      thumb.classList.toggle('is-active', current);
-      if (current) thumb.scrollIntoView({ block: 'nearest', inline: 'center', behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    });
+    if (!nextBtn.disabled) new Image().src = activePhotos[activeIndex + 1].href;
   };
 
   const movePhoto = delta => {
     const next = activeIndex + delta;
-    if (next < 0 || next >= activeAlbumPhotos.length) return;
+    if (next < 0 || next >= activePhotos.length) return;
     activeIndex = next;
     renderPhoto();
   };
 
-  const openPhoto = link => {
-    activeAlbumPhotos = links.filter(item => item.dataset.album === link.dataset.album);
-    activeIndex = Math.max(0, activeAlbumPhotos.indexOf(link));
-    renderThumbs();
+  // Previous and next stay within the given photos, or the photo's own album.
+  const openPhoto = (link, photos = links.filter(item => item.dataset.album === link.dataset.album)) => {
+    activePhotos = photos;
+    activeIndex = Math.max(0, activePhotos.indexOf(link));
     renderPhoto();
     if (!viewer.open) viewer.showModal();
   };
@@ -99,11 +68,7 @@
   });
 
   viewer.addEventListener('click', event => {
-    if (event.target !== viewer) return;
-    const rect = viewer.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) {
-      viewer.close();
-    }
+    if (event.target === viewer) viewer.close();
   });
 
   // =========================================================================
@@ -241,7 +206,7 @@
       type: 'geojson',
       data: { type: 'FeatureCollection', features: photoFeatures },
       cluster: true,
-      clusterMaxZoom: 14,
+      clusterMaxZoom: 17, // Up to the closest zoom, so photos at one spot never stack.
       clusterRadius: 56,
       clusterProperties: {
         coverIdx: ['min', ['get', 'idx']],
@@ -330,6 +295,82 @@
     return button;
   };
 
+  // Photos taken at one spot spread out in a circle around their pin.
+  // They start stacked exactly on the pin, slide out, and slide back when closed.
+  let fan = null;
+  const folding = new Set();
+
+  const markFanned = () => {
+    markersOnScreen.forEach((marker, key) => {
+      marker.getElement().classList.toggle('is-fanned', fan?.key === key || folding.has(key));
+    });
+  };
+
+  const closeFan = () => {
+    if (!fan) return;
+    const { key, marker } = fan;
+    fan = null;
+    folding.add(key);
+    marker.getElement().classList.remove('is-open');
+    marker.getElement().inert = true;
+    setTimeout(() => {
+      marker.remove();
+      folding.delete(key);
+      markFanned();
+    }, prefersReducedMotion ? 0 : 260);
+  };
+
+  const openFan = (key, photos, coords, fromKeyboard) => {
+    closeFan();
+    const el = document.createElement('div');
+    el.className = 'travel-fan';
+    const radius = Math.max(76, (photos.length * 70) / (2 * Math.PI));
+    const start = photos.length === 2 ? 180 : -90;
+    photos.forEach((link, idx) => {
+      const angle = start + (idx * 360) / photos.length;
+      const rad = (angle * Math.PI) / 180;
+      const line = document.createElement('span');
+      line.className = 'travel-fan-line';
+      line.style.width = `${radius}px`;
+      line.style.setProperty('--angle', `${angle}deg`);
+      line.style.setProperty('--delay', `${Math.min(idx * 30, 180)}ms`);
+      const pin = createPinElement(link, 1, '');
+      pin.classList.add('travel-fan-pin');
+      pin.title = link.textContent;
+      pin.style.setProperty('--x', `${(Math.cos(rad) * radius).toFixed(1)}px`);
+      pin.style.setProperty('--y', `${(Math.sin(rad) * radius).toFixed(1)}px`);
+      pin.style.setProperty('--delay', `${Math.min(idx * 30, 180)}ms`);
+      pin.addEventListener('click', event => {
+        event.stopPropagation();
+        openPhoto(link, photos);
+      });
+      el.prepend(line);
+      el.append(pin);
+    });
+    // The pin image sits above its coordinate, so the circle is centered on the image.
+    const marker = new maplibregl.Marker({ element: el, anchor: 'center', offset: [0, -27], subpixelPositioning: true }).setLngLat(coords).addTo(map);
+    el.removeAttribute('aria-label');
+    el.removeAttribute('role');
+    el.removeAttribute('tabindex');
+    fan = { key, marker };
+    markFanned();
+    el.getBoundingClientRect(); // Commit the stacked start position before moving.
+    el.classList.add('is-open');
+    if (fromKeyboard) el.querySelector('button').focus({ preventScroll: true });
+
+    // Slide the map if part of the circle would sit under the trip bar, the caption, or the edge.
+    const reach = radius + 40;
+    const point = map.project(coords);
+    const y = point.y - 27;
+    const small = globeEl.clientWidth < 768;
+    const besideCaption = !small && point.x - reach > caption.offsetWidth + 16;
+    const bottom = globeEl.clientHeight - (besideCaption ? 16 : caption.offsetHeight + (small ? 60 : 24));
+    const shift = (value, min, max) => (value < min ? value - min : value > max ? value - max : 0);
+    const dx = shift(point.x, reach, globeEl.clientWidth - reach);
+    const dy = shift(y, 72 + reach, bottom - reach);
+    if (dx || dy) map.panBy([dx, dy], { duration: prefersReducedMotion ? 0 : 460, easing: x => 1 - (1 - x) ** 4 });
+  };
+
   const syncMarkers = () => {
     if (!map.isSourceLoaded('photos')) return;
     const features = map.querySourceFeatures('photos');
@@ -358,23 +399,15 @@
         const ariaLabel = el.getAttribute('aria-label');
         el.addEventListener('click', async event => {
           event.stopPropagation();
-          if (!isCluster || isTightSpot) {
+          if (!isCluster) {
             openPhoto(leadLink);
             return;
           }
-          try {
-            const source = map.getSource('photos');
-            const expansionZoom = await source.getClusterExpansionZoom(props.cluster_id);
-            map.flyTo({
-              center: coords,
-              zoom: Math.min(Math.max(expansionZoom + 0.6, map.getZoom() + 2), 14.5),
-              pitch: 0,
-              duration: prefersReducedMotion ? 0 : 950,
-              essential: true
-            });
-          } catch {
-            openPhoto(leadLink);
-          }
+          const leaves = await map.getSource('photos').getClusterLeaves(props.cluster_id, props.point_count, 0);
+          const photos = leaves.map(leaf => leaf.properties.idx).sort((a, b) => a - b).map(idx => links[idx]);
+          showPhotos(photos, isTightSpot ? leadLink.dataset.place : `${photos.length} photos in this area`);
+          if (isTightSpot) openFan(key, photos, coords, event.detail === 0);
+          else focusPhotos(photos, 16);
         });
 
         marker = new maplibregl.Marker({ element: el, anchor: 'bottom', opacityWhenCovered: '0' })
@@ -391,6 +424,7 @@
       if (!nextMarkers.has(key)) marker.remove();
     }
     markersOnScreen = nextMarkers;
+    markFanned();
   };
 
   const updateLabelVisibility = () => {
@@ -408,6 +442,15 @@
     syncMarkers();
     updateLabelVisibility();
   });
+  map.on('idle', syncMarkers); // Clears pins left over from tiles that were still loading.
+  map.on('click', closeFan);
+  map.on('zoomstart', closeFan);
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || viewer.open || !fan) return;
+    const { key } = fan;
+    closeFan();
+    setTimeout(() => markersOnScreen.get(key)?.getElement().focus({ preventScroll: true }), 280);
+  });
   map.on('zoomend', () => {
     syncMarkers();
     updateLabelVisibility();
@@ -419,11 +462,10 @@
   const tripTitle = document.getElementById('travel-trip-title');
   const tripMeta = document.getElementById('travel-trip-meta');
   const tripNote = document.getElementById('travel-trip-note');
-  const tripOpenBtn = document.getElementById('travel-trip-open');
+  const strip = document.getElementById('travel-strip');
   const tripButtons = [...document.querySelectorAll('[data-trip]')];
   const overviewText = [tripTitle.textContent, tripMeta.textContent, tripNote.textContent];
   const duration = prefersReducedMotion ? 0 : 1300;
-  let selectedLinks = [];
 
   // On phones the map controls sit above the caption, whose height varies by trip.
   const caption = document.querySelector('.travel-caption');
@@ -431,37 +473,62 @@
     globeEl.style.setProperty('--caption-height', `${caption.offsetHeight}px`);
   }).observe(caption);
 
-  tripOpenBtn.addEventListener('click', () => {
-    if (selectedLinks.length) openPhoto(selectedLinks[0]);
-  });
+  const fillStrip = photos => {
+    strip.replaceChildren(...photos.map(link => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.title = link.textContent;
+      button.setAttribute('aria-label', link.textContent);
+      const img = document.createElement('img');
+      img.src = link.dataset.pin;
+      img.alt = '';
+      button.append(img);
+      button.addEventListener('click', () => openPhoto(link, photos));
+      return button;
+    }));
+    strip.hidden = !photos.length;
+    strip.scrollLeft = 0;
+  };
+
+  // List the photos behind a grouped pin in the caption.
+  const showPhotos = (photos, title) => {
+    tripTitle.textContent = title;
+    tripMeta.textContent = '';
+    tripNote.textContent = 'Select a photo to open it.';
+    fillStrip(photos);
+  };
+
+  const focusPhotos = (photos, maxZoom) => {
+    const bounds = new maplibregl.LngLatBounds();
+    photos.forEach(link => bounds.extend([Number(link.dataset.lng), Number(link.dataset.lat)]));
+    // Under about 30 px apart at the closest zoom counts as a single spot.
+    const spot = (30 * 360) / (512 * 2 ** maxZoom);
+    if (bounds.getEast() - bounds.getWest() < spot && bounds.getNorth() - bounds.getSouth() < spot) {
+      map.flyTo({ center: bounds.getCenter(), zoom: maxZoom, duration });
+      return;
+    }
+    const side = globeEl.clientWidth < 768 ? 80 : 140;
+    // Leave room for the floating trip bar, the caption, and the pins above their coordinates.
+    map.fitBounds(bounds, { padding: { top: 150, bottom: caption.offsetHeight + 60, left: side, right: side }, maxZoom, duration });
+  };
 
   const selectTrip = btn => {
+    closeFan();
     tripButtons.forEach(item => {
       item.classList.toggle('is-active', item === btn);
       item.setAttribute('aria-pressed', String(item === btn));
     });
     const isAll = btn.dataset.trip === 'all';
-    selectedLinks = isAll ? [] : links.filter(link => link.dataset.album === btn.dataset.trip);
+    const photos = isAll ? [] : links.filter(link => link.dataset.album === btn.dataset.trip);
     [tripTitle.textContent, tripMeta.textContent, tripNote.textContent] = isAll
       ? overviewText
       : [btn.dataset.tripTitle, btn.dataset.tripMeta, btn.dataset.tripNote];
-    tripOpenBtn.hidden = isAll;
+    fillStrip(photos);
     if (isAll) {
       map.flyTo({ ...overviewCamera(), duration });
       return;
     }
-    tripOpenBtn.textContent = `View ${selectedLinks.length} photo${selectedLinks.length === 1 ? '' : 's'}`;
-    const bounds = new maplibregl.LngLatBounds();
-    selectedLinks.forEach(link => bounds.extend([Number(link.dataset.lng), Number(link.dataset.lat)]));
-    const spot = bounds.getCenter();
-    if (bounds.getEast() - bounds.getWest() < 0.01 && bounds.getNorth() - bounds.getSouth() < 0.01) {
-      map.flyTo({ center: spot, zoom: 11, duration });
-      return;
-    }
-    const small = globeEl.clientWidth < 768;
-    const side = small ? 80 : 140;
-    // Leave room for the floating trip bar, the caption, and the pins above their coordinates.
-    map.fitBounds(bounds, { padding: { top: 150, bottom: caption.offsetHeight + 60, left: side, right: side }, maxZoom: 11, duration });
+    focusPhotos(photos, 11);
   };
 
   tripButtons.forEach(btn => btn.addEventListener('click', () => selectTrip(btn)));

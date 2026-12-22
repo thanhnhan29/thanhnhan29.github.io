@@ -45,7 +45,7 @@ extra_js:
             <span class="text-muted" id="travel-trip-meta">{{ total_photos }} photos</span>
             <p class="mb-0" id="travel-trip-note">Turn the globe to look around, or select a photo to see more.</p>
         </div>
-        <button type="button" class="btn btn-sm btn-outline-secondary" id="travel-trip-open" hidden>View photos</button>
+        <div class="travel-strip" id="travel-strip" role="group" aria-label="Photos" hidden></div>
     </div>
 </div>
 
@@ -57,6 +57,8 @@ extra_js:
        data-pin="{{ '/assets/images/travel/' | append: photo.id | append: '-pin.jpg' | relative_url }}"
        data-album="{{ album.id }}"
        data-album-title="{{ album.title | escape }}"
+       data-width="{{ photo.width }}"
+       data-height="{{ photo.height }}"
        data-lat="{{ photo.lat }}"
        data-lng="{{ photo.lng }}"
        data-place="{{ photo.place | escape }}"
@@ -67,32 +69,17 @@ extra_js:
 
 <!-- Photo viewer -->
 <dialog class="travel-viewer" aria-labelledby="travel-viewer-title">
-    <div class="travel-viewer-toolbar">
-        <div class="travel-viewer-heading">
-            <p class="travel-viewer-eyebrow" id="travel-viewer-album"></p>
-            <h2 id="travel-viewer-title"></h2>
-            <p class="travel-viewer-place"></p>
-        </div>
-        <button type="button" class="travel-viewer-close" aria-label="Close photo viewer">
-            <span aria-hidden="true">&times;</span>
-        </button>
-    </div>
-
-    <div class="travel-viewer-stage">
-        <button type="button" class="travel-viewer-nav travel-viewer-prev" data-direction="-1" aria-label="Previous photo">
-            <span aria-hidden="true">&larr;</span>
-        </button>
-        <div class="travel-viewer-image"><img alt=""></div>
-        <button type="button" class="travel-viewer-nav travel-viewer-next" data-direction="1" aria-label="Next photo">
-            <span aria-hidden="true">&rarr;</span>
-        </button>
-    </div>
-
-    <div class="travel-viewer-bottom">
-        <div class="travel-viewer-thumbs" role="list" aria-label="Album photos"></div>
-        <div class="travel-viewer-footer-row">
-            <p class="travel-viewer-coords"></p>
+    <figure class="travel-viewer-photo">
+        <img alt="">
+        <figcaption>
+            <div>
+                <h2 id="travel-viewer-title"></h2>
+                <p class="travel-viewer-place"></p>
+            </div>
             <p class="travel-viewer-count" aria-live="polite"></p>
-        </div>
-    </div>
+        </figcaption>
+    </figure>
+    <button type="button" class="travel-viewer-prev" data-direction="-1" aria-label="Previous photo"><span aria-hidden="true">&larr;</span></button>
+    <button type="button" class="travel-viewer-next" data-direction="1" aria-label="Next photo"><span aria-hidden="true">&rarr;</span></button>
+    <button type="button" class="travel-viewer-close" aria-label="Close photo"><span aria-hidden="true">&times;</span></button>
 </dialog>

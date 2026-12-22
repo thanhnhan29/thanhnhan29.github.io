@@ -189,6 +189,15 @@
   note: City views, quiet streets, and a few moments between conference days.
   layout: masonry
   photos:
+    - id: malmo-eccv
+      caption: Arriving at ECCV 2026
+      alt: People walking towards Malmö Arena under the ECCV 2026 welcome banners
+      width: 1100
+      height: 825
+      lat: 55.5636
+      lng: 12.976
+      place: Malmö Arena, Malmö
+      date: September 11, 2026
     - id: malmo-city-view
       caption: Above the city
       alt: Thanh-Nhan overlooking the city under a bright, cloud-filled sky
@@ -229,6 +238,95 @@
       lat: 55.6039
       lng: 12.9934
       place: Kungsparken, Malmö
+- id: saigon
+  year: 2026
+  cover: saigon-simgraph-talk
+  cover_ratio: 4 / 3
+  card_span: 5
+  short_title: Saigon
+  category: Close to home
+  title: Around Saigon
+  when: 2026
+  location: Ho Chi Minh City, Vietnam
+  note: Talks, a scholarship day, and small moments in the city.
+  layout: masonry
+  photos:
+    - id: saigon-cap
+      caption: Thinking outside models
+      alt: Thanh-Nhan holding up a blue cap embroidered with the words Thinking outside models
+      width: 958
+      height: 538
+      lat: 10.78
+      lng: 106.7
+      place: Ho Chi Minh City, Vietnam
+      date: December 2026
+    - id: saigon-taiwan-scholarship
+      caption: A scholarship from the Taiwanese business community
+      alt: Thanh-Nhan holding a scholarship certificate and a Taiwan Education gift bag
+      width: 825
+      height: 1100
+      lat: 10.7634
+      lng: 106.6682
+      place: Ho Chi Minh City, Vietnam
+      date: October 23, 2026
+    - id: saigon-simgraph-talk
+      caption: Talking about SimGraph
+      alt: Thanh-Nhan speaking into a microphone beside a slide titled Motivation
+      width: 1100
+      height: 733
+      lat: 10.8762
+      lng: 106.7969
+      place: "University of Science, Linh Trung campus"
+      date: March 21, 2026
+    - id: saigon-pinwheels
+      caption: Pinwheels and string lights
+      alt: Colorful pinwheels and string lights hanging through the atrium of a shopping mall
+      width: 825
+      height: 1100
+      lat: 10.7706
+      lng: 106.67
+      place: "Van Hanh Mall, Ho Chi Minh City"
+      date: January 16, 2026
+- id: getaways
+  year: 2026
+  cover: getaway-dambri
+  cover_ratio: 4 / 3
+  card_span: 5
+  short_title: Getaways
+  category: Along the way
+  title: Short trips from the city
+  when: 2025 – 2026
+  location: Vũng Tàu & Bảo Lộc, Vietnam
+  note: An early morning by the sea, and a rainy day in the highlands.
+  layout: masonry
+  photos:
+    - id: getaway-vung-tau
+      caption: Early morning at Back Beach
+      alt: Thanh-Nhan taking a selfie above a wide beach at daybreak
+      width: 1100
+      height: 825
+      lat: 10.3315
+      lng: 107.0893
+      place: "Back Beach, Vũng Tàu"
+      date: December 5, 2026
+    - id: getaway-dambri
+      caption: Dambri in full flow
+      alt: A wide, muddy waterfall throwing mist across a forested valley
+      width: 1100
+      height: 825
+      lat: 11.6418
+      lng: 107.7423
+      place: "Dambri Waterfall, Bảo Lộc"
+      date: July 30, 2025
+    - id: getaway-bao-loc-tower
+      caption: The tower at night
+      alt: A tall lattice tower lit in orange and yellow above a town square at night
+      width: 825
+      height: 1100
+      lat: 11.5431
+      lng: 107.81
+      place: "Bảo Lộc, Lâm Đồng"
+      date: July 30, 2025
 - id: soict-2025
   year: 2025
   cover: soict-group-photo

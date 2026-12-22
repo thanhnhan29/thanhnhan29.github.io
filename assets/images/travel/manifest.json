@@ -173,5 +173,61 @@
     "height": 1333,
     "thumbnail_width": 1100,
     "thumbnail_height": 733
+  },
+  "malmo-eccv": {
+    "original": "IMG_6838.HEIC",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "saigon-taiwan-scholarship": {
+    "original": "IMG_7429.HEIC",
+    "width": 1500,
+    "height": 2000,
+    "thumbnail_width": 825,
+    "thumbnail_height": 1100
+  },
+  "saigon-simgraph-talk": {
+    "original": "IMG_0119 2.JPG",
+    "width": 2000,
+    "height": 1333,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 733
+  },
+  "saigon-pinwheels": {
+    "original": "IMG_4818.HEIC",
+    "width": 1500,
+    "height": 2000,
+    "thumbnail_width": 825,
+    "thumbnail_height": 1100
+  },
+  "saigon-cap": {
+    "original": "att.2wLtjAVR8FlHH6rG5lNP7xPHlQ2LHhh-PtkmpuwVIgk.jpg",
+    "width": 958,
+    "height": 538,
+    "thumbnail_width": 958,
+    "thumbnail_height": 538
+  },
+  "getaway-vung-tau": {
+    "original": "IMG_7718.HEIC",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "getaway-dambri": {
+    "original": "IMG_3657.HEIC",
+    "width": 2000,
+    "height": 1500,
+    "thumbnail_width": 1100,
+    "thumbnail_height": 825
+  },
+  "getaway-bao-loc-tower": {
+    "original": "IMG_3691.HEIC",
+    "width": 1500,
+    "height": 2000,
+    "thumbnail_width": 825,
+    "thumbnail_height": 1100
   }
 }

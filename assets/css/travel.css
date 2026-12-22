@@ -44,16 +44,15 @@
     z-index: 30;
     left: 1rem;
     bottom: 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
     max-width: min(520px, calc(100% - 2rem));
     padding: .75rem 1rem;
 }
 .travel-caption strong { margin-right: .4rem; }
-.travel-caption .btn { flex-shrink: 0; }
-.travel-caption .btn[hidden] { display: none; }
+.travel-strip { display: flex; gap: .5rem; margin-top: .65rem; padding: 2px; overflow-x: auto; scrollbar-width: thin; }
+.travel-strip[hidden] { display: none; }
+.travel-strip button { flex-shrink: 0; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+.travel-strip img { display: block; width: 64px; height: 64px; border-radius: 6px; object-fit: cover; transition: opacity .16s ease; }
+.travel-strip button:hover img { opacity: .8; }
 
 /* Photo pins */
 .travel-pin-wrap { padding: 0; border: 0; background: transparent; cursor: pointer; }
@@ -106,29 +105,69 @@
 .travel-pin-wrap:hover .travel-pin-place,
 .travel-pin-wrap:focus-visible .travel-pin-place { display: block; }
 
-/* Photo viewer */
+/* Photos at one spot slide out from their pin. Pins and lines share one timing so they stay joined. */
+.travel-pin-wrap.is-fanned { visibility: hidden; }
+.travel-pin-count { transition: opacity .2s ease; }
+.is-fanned .travel-pin-count { opacity: 0; }
+.travel-fan { z-index: 25; width: 0; height: 0; pointer-events: none; }
+.travel-fan::before { content: ""; position: absolute; z-index: 1; top: -5px; left: -5px; width: 10px; height: 10px; border: 2px solid #fff; border-radius: 50%; background: var(--accent); }
+.travel-fan-line { position: absolute; top: -.75px; left: 0; height: 1.5px; background: var(--accent); opacity: .45; transform: rotate(var(--angle)) scaleX(0); transform-origin: 0 50%; }
+.travel-fan-pin { position: absolute; z-index: 2; top: 0; left: 0; transform: translate(-50%, -50%); will-change: transform; pointer-events: auto; }
+.travel-fan-line, .travel-fan-pin { transition: transform .24s cubic-bezier(.4, 0, .2, 1); }
+.is-open .travel-fan-line, .is-open .travel-fan-pin { transition: transform .46s cubic-bezier(.22, 1, .36, 1) var(--delay); }
+.is-open .travel-fan-line { transform: rotate(var(--angle)); }
+.is-open .travel-fan-pin { transform: translate(-50%, -50%) translate(var(--x), var(--y)); }
+/* The photo shown on the pin stays on top of the stack. */
+.travel-fan-line + .travel-fan-pin { z-index: 3; }
+.travel-fan-pin:hover, .travel-fan-pin:focus-visible { z-index: 4; }
+
+/* Pins ease in when the map regroups them. */
+.maplibregl-marker > .travel-pin { animation: travel-pin-in .24s ease-out; }
+@keyframes travel-pin-in { from { opacity: 0; transform: scale(.85); } }
+
+/* Photo viewer: the frame takes the shape of each photo. */
 .travel-viewer {
-    width: min(1000px, calc(100vw - 32px));
+    position: fixed;
+    inset: 0;
+    width: 100%;
     max-width: none;
-    max-height: calc(100dvh - 32px);
-    padding: 1.25rem;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
     border: 0;
+    background: transparent;
+    color: #212529;
+    overflow: hidden;
+}
+.travel-viewer[open] { display: grid; place-items: center; }
+.travel-viewer::backdrop { background: rgba(20, 30, 48, .72); }
+.travel-viewer-photo {
+    --side: 88px;
+    /* Widest size that fits the window, without enlarging small originals much. */
+    width: min(calc(100vw - 2 * var(--side)), calc((100vh - 130px) * var(--ratio, 1.333)), var(--max-width, 1400px));
+    margin: 0;
     border-radius: .8rem;
     background: #fff;
-    color: #212529;
-    box-shadow: 0 16px 48px rgba(20, 35, 58, .2);
+    overflow: hidden;
+    box-shadow: 0 16px 48px rgba(10, 18, 32, .35);
 }
-.travel-viewer::backdrop { background: rgba(20, 35, 58, .55); }
-.travel-viewer-toolbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
-.travel-viewer-toolbar h2 { margin: 0; font-size: 1.125rem; }
-.travel-viewer-eyebrow { margin: 0 0 .15rem; color: var(--accent); font-size: .8125rem; font-weight: 700; }
-.travel-viewer-place, .travel-viewer-coords, .travel-viewer-count { margin: 0; color: #6c757d; font-size: .8125rem; }
-.travel-viewer-close, .travel-viewer-nav {
-    flex-shrink: 0;
-    width: 40px;
-    height: 40px;
+/* A short fade and lift when a photo opens. */
+.travel-viewer[open] .travel-viewer-photo { animation: travel-photo-in .26s cubic-bezier(.22, 1, .36, 1); }
+.travel-viewer[open]::backdrop { animation: travel-fade-in .2s ease-out; }
+@keyframes travel-photo-in { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+@keyframes travel-fade-in { from { opacity: 0; } }
+.travel-viewer-photo img { display: block; width: 100%; aspect-ratio: var(--ratio, 1.333); background: var(--accent-soft); object-fit: cover; }
+.travel-viewer-photo figcaption { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; padding: .8rem 1.1rem .9rem; }
+.travel-viewer-photo h2 { margin: 0 0 .1rem; font-size: 1.0625rem; font-weight: 700; }
+.travel-viewer-place, .travel-viewer-count { margin: 0; color: #6c757d; font-size: .8125rem; }
+.travel-viewer-count { flex-shrink: 0; }
+.travel-viewer > button {
+    position: absolute;
+    width: 44px;
+    height: 44px;
     padding: 0;
-    border: 1px solid #dee2e6;
+    border: 0;
     border-radius: 50%;
     background: #fff;
     color: var(--accent);
@@ -136,31 +175,15 @@
     line-height: 1;
     cursor: pointer;
 }
-.travel-viewer-close { font-size: 1.5rem; }
-.travel-viewer-close:hover, .travel-viewer-nav:hover:not(:disabled) { background: var(--accent-soft); }
-.travel-viewer-nav:disabled { opacity: .35; cursor: default; }
-.travel-viewer-stage { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: .75rem; }
-.travel-viewer-image img { display: block; width: 100%; height: min(58dvh, 640px); object-fit: contain; }
-.travel-viewer-bottom { margin-top: 1rem; }
-.travel-viewer-thumbs { display: flex; gap: .4rem; padding-bottom: .75rem; overflow-x: auto; scrollbar-width: thin; }
-.travel-viewer-thumb {
-    flex-shrink: 0;
-    width: 48px;
-    height: 48px;
-    padding: 0;
-    border: 2px solid transparent;
-    border-radius: 6px;
-    background: none;
-    overflow: hidden;
-    opacity: .6;
-    cursor: pointer;
-}
-.travel-viewer-thumb:hover { opacity: 1; }
-.travel-viewer-thumb.is-active { border-color: var(--accent); opacity: 1; }
-.travel-viewer-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.travel-viewer-footer-row { display: flex; justify-content: space-between; gap: 1rem; }
+.travel-viewer > button:hover { background: var(--accent-soft); }
+.travel-viewer > button:disabled { visibility: hidden; }
+.travel-viewer-prev, .travel-viewer-next { top: calc(50% - 22px); }
+.travel-viewer-prev { left: 22px; }
+.travel-viewer-next { right: 22px; }
+.travel-viewer > .travel-viewer-close { top: 16px; right: 22px; font-size: 1.5rem; }
 
 .travel-trips button:focus-visible,
+.travel-strip button:focus-visible,
 .travel-viewer button:focus-visible,
 .travel-fallback button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 
@@ -174,12 +197,15 @@
     .travel-caption { right: 1rem; }
     /* Keep map controls and attribution above the caption. */
     .travel-globe .maplibregl-ctrl-bottom-right { bottom: calc(var(--caption-height, 90px) + 1.25rem); }
-    .travel-viewer { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); padding: 1rem; }
-    .travel-viewer-stage { grid-template-columns: 1fr 1fr; }
-    .travel-viewer-image { grid-column: 1 / -1; grid-row: 1; }
-    .travel-viewer-image img { height: 48dvh; }
-    .travel-viewer-next { justify-self: end; }
+    /* Arrows sit below the photo so they never cover it. */
+    .travel-viewer-photo { --side: 12px; width: min(calc(100vw - 2 * var(--side)), calc((100vh - 270px) * var(--ratio, 1.333))); }
+    .travel-viewer-prev, .travel-viewer-next { top: auto; bottom: 20px; }
+    .travel-viewer-prev { left: calc(50% - 54px); }
+    .travel-viewer-next { right: calc(50% - 54px); }
+    .travel-viewer > .travel-viewer-close { right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .travel-pin { transition: none; }
+    .travel-pin, .travel-pin-count, .travel-strip img,
+    .travel-fan .travel-fan-pin, .travel-fan .travel-fan-line { transition: none; }
+    .maplibregl-marker > .travel-pin, .travel-viewer[open] .travel-viewer-photo, .travel-viewer[open]::backdrop { animation: none; }
 }
