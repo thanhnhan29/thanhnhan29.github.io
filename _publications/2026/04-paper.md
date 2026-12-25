@@ -6,7 +6,7 @@
   "selected": false,
   "pub": "International Conference on Machine Vision (ICMV)",
   "pub_date": "2026",
-  "abstract": "Tree-structured dynamic reasoning and tool synergy for soccer video understanding.",
+  "abstract": "A reasoning framework that treats soccer video question answering as a tree search, splitting complex questions into sub-tasks and choosing suitable tools at each step.",
   "cover": "/images/TreeSoc.png",
   "authors": [
     "Thanh-Nhan Vo",
@@ -16,7 +16,9 @@
     "Minh-Triet Tran"
   ],
   "authors_html": "<strong>Thanh-Nhan Vo</strong>, Thanh-Khoi Nguyen, Trong-Thuan Nguyen, Trung-Hoang Le, Minh-Triet Tran",
-  "links": {},
+  "links": {
+    "Paper": "https://arxiv.org/abs/2607.10990"
+  },
   "venue_badge": "ICMV"
 }
 ---

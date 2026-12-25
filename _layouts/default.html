@@ -5,6 +5,14 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <title>{{ page.title }} - {{ site.data.profile.navbar_name }}</title>
+    {% assign page_description = page.description | default: site.description | escape %}
+    <meta name="description" content="{{ page_description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ page.title | escape }} - {{ site.data.profile.navbar_name | escape }}">
+    <meta property="og:description" content="{{ page_description }}">
+    <meta property="og:url" content="{{ page.url | absolute_url }}">
+    <meta property="og:image" content="{{ site.data.profile.portrait_url | absolute_url }}">
+    <meta name="twitter:card" content="summary">
 
     <link rel="icon" href="{{ '/images/favicon/favicon.ico' | relative_url }}">
     <link rel="apple-touch-icon" href="{{ '/images/favicon/apple-touch-icon.png' | relative_url }}">

@@ -10,7 +10,7 @@
     </div>
     <div class="col-md-9 col-xl-10 p-3 pl-md-0">
         <h5 class="mt-0 mb-1 font-weight-bold">{% if item.venue_badge %}<span class="badge badge-pill venue-badge venue-rank-{{ venue.group | default: 'unranked' }} mr-1" title="{{ venue.label | escape }}" aria-label="{{ item.venue_badge }}: {{ venue.label | escape }}">{{ venue.display | default: item.venue_badge }}</span> {% endif %}{{ item.title }}</h5>
-        <p class="mt-0 mb-0 small">{% if item.authors_html %}{{ item.authors_html }}{% else %}{% include widgets/author_list.html authors=item.authors %}{% endif %}</p>
+        <p class="mt-0 mb-0 small">{% if item.authors_html %}{{ item.authors_html }}{% else %}{% include widgets/author_list.html authors=item.authors %}{% endif %}{% if item.authors_html contains "†" %} <span class="text-muted no-break">(† equal contribution)</span>{% endif %}</p>
         <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
         <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
 

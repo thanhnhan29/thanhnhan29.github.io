@@ -267,6 +267,7 @@ div.lazy {
 .venue-rank-b { color: #315e85; background-color: #e2edf7; }
 .venue-rank-c { color: #376751; background-color: #e3efe7; }
 .venue-rank-scopus { color: #67557c; background-color: #ede7f3; }
+.venue-rank-preprint { color: #74294a; background-color: #efc6d6; }
 .venue-rank-workshop, .venue-rank-unranked { color: #58616c; background-color: #edf0f3; }
 
 .badge-warning { color: #795329; background-color: #f5e6ca; }

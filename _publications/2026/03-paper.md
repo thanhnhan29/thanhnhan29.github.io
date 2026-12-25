@@ -6,7 +6,7 @@
   "selected": true,
   "pub": "International Conference on Multimedia Modeling (MMM)",
   "pub_date": "2026",
-  "abstract": "Visual editing with noise inversion using scene graphs.",
+  "abstract": "A training-free image editing framework that uses scene graphs, split prompts, and noise inversion to change the target object while preserving the background.",
   "cover": "/images/VENUS.png",
   "authors": [
     "Thanh-Nhan Vo",
@@ -17,7 +17,8 @@
   "authors_html": "<strong>Thanh-Nhan Vo</strong>, Trong-Thuan Nguyen, Tam V. Nguyen, Minh-Triet Tran",
   "links": {
     "Project Page": "https://thanhnhan29.github.io/venus-mmm26/",
-    "Paper": "https://arxiv.org/abs/2601.07219"
+    "Paper": "https://arxiv.org/abs/2601.07219",
+    "GitHub": "https://github.com/thanhnhan29/VENUS"
   },
   "venue_badge": "MMM"
 }

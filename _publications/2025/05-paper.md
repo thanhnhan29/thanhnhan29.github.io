@@ -6,7 +6,7 @@
   "selected": false,
   "pub": "International Symposium on Information and Communication Technology (SOICT)",
   "pub_date": "2025",
-  "abstract": "A unified framework for scene graph-based image generation and editing.",
+  "abstract": "A single scene graph-driven framework for both image generation and editing, with control over object interactions and layout.",
   "cover": "/images/SimGraph.png",
   "authors": [
     "Thanh-Nhan Vo",

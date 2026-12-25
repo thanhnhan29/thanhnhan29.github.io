@@ -29,5 +29,9 @@
     "label": "ECCV workshop · main conference A* does not rank this workshop",
     "display": "ECCV W",
     "source": "https://portal.core.edu.au/conf-ranks/?by=all&page=1&search=ECCV&sort=arank&source=all"
+  },
+  "Preprint": {
+    "group": "preprint",
+    "label": "Preprint · under review"
   }
 }
