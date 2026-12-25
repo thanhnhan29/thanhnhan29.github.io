@@ -17,7 +17,9 @@
     "Minh-Triet Tran"
   ],
   "authors_html": "<strong>Thanh-Nhan Vo</strong>, Trong-Thuan Nguyen, Pha Nguyen, Trung-Hoang Le, Tam V. Nguyen, Minh-Triet Tran",
-  "links": {},
+  "links": {
+    "Paper": "coming soon"
+  },
   "venue_badge": "Preprint"
 }
 ---
